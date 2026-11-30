@@ -1,12 +1,15 @@
 import { render, screen } from '@testing-library/react'
 import App from './App.jsx'
-describe('HU-XX · NOMBRE DE LA HISTORIA', () => {
-    it('FRASE: lo que la persona ve', () => {
-        render(<App hoy="AAAA-MM-DD" />)
-        expect(screen.getByText('TEXTO 1')).toBeTruthy()
+describe('HU-01 Tareas', () => {
+    it('Muestra actividades pendientes', () => {
+        render(<App hoy="2026-11-18" />)
+        expect(screen.getByText('Ingenieria de Software')).toBeTruthy()
+        expect(screen.getByText('Entrega: 23/11/2026')).toBeTruthy()
+        expect(screen.getByText('Redes de Computadoras')).toBeTruthy()
+        expect(screen.getByText('Clean Code')).toBeTruthy()
     })
-    it('FRASE: lo que NO debe ver', () => {
-        render(<App hoy="AAAA-MM-DD" />)
-        expect(screen.queryByText('TEXTO DE OTRA PERSONA')).toBeNull()
+    it('No muestra las tareas de otras personas', () => {
+        render(<App hoy="2026-11-18" />)
+        expect(screen.queryByText('Scrum')).toBeNull()
     })
 })

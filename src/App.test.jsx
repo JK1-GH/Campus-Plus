@@ -5,6 +5,6 @@ import App from './App.jsx'
 describe('App', () => {
     it('Muestra el nombre de la app', () => {
         render(<App />)
-        expect(screen.getByText('CampusPlus')).toBeTruthy()
+        expect(screen.getByText('Campus+')).toBeTruthy()
     })
 })

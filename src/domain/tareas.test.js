@@ -1,26 +1,25 @@
 import { crearSeed } from '../data/seed.js'
-import { tareasActivas } from './tareas.js'
+import { tareasPendientes } from './tareas.js'
 const hoy = '2026-11-18'
-describe('HU-XX · REGLA', () => {
+describe('HU-01 · tareas pendientes', () => {
     it('devuelve solo las tareas del usuario', () => {
         const { tareas } = crearSeed(hoy)
-        const lista = NOMBRE_DE_TU_FUNCION(tareas), 'Ana')
+        const lista = tareasPendientes(tareas, 'Betsaida')
     expect(lista).toHaveLength(3)
-    expect(lista.every(p) => p.usuario === 'ana').toBe(true)
+    expect(lista.every((p) => p.usuario === 'Betsaida')).toBe(true)
     })
-    it('no incluye los préstamos ya devueltos', () => {
-        const prestamos = [
-            { id: 'P1', libroId: 'L1', usuario: 'ana', vence: '2026-11-23',
-
-devuelto: true },
-            { id: 'P2', libroId: 'L2', usuario: 'ana', vence: '2026-11-23',
-devuelto: false },
+    it('no incluye las tareas ya completas', () => {
+        const tareas = [
+            { id: 'T1', libroId: 'M1', usuario: 'Betsaida', vence: '2026-11-23',
+completado: true },
+            { id: 'T2', libroId: 'M2', usuario: 'Betsaida', vence: '2026-11-23',
+completado: false },
     ]
-    expect(prestamosActivos(prestamos, 'ana').map((p) =>
-p.id)).toEqual(['P2'])
+    expect(tareasPendientes(tareas, 'Betsaida').map((p) =>
+p.id)).toEqual(['T2'])
     })
-    it('devuelve una lista vacía si el usuario no tiene préstamos', () => {
-        const { prestamos } = crearSeed(hoy)
-        expect(prestamosActivos(prestamos, 'nadie')).toEqual([])
+    it('devuelve una lista vacía si el usuario no tiene tareas', () => {
+        const { tareas } = crearSeed(hoy)
+        expect(tareasPendientes(tareas, 'nadie')).toEqual([])
     })
 })

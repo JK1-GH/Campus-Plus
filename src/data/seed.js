@@ -1,38 +1,38 @@
 import { sumarDias } from '../domain/fechas.js'
-// Datos de ejemplo de BiblioApp. Todo es ficticio.
+// Datos de ejemplo Campus+ 
 // Las fechas se calculan a partir de "hoy" para que siempre se vean cercanas.
 export function crearSeed(hoy) {
     const en = (dias) => sumarDias(hoy, dias)
     return {
-        libros: [
-            { id: 'L1', titulo: 'Ingeniería de Software', autor: 'Ian Sommerville',
+        materias: [
+            { id: 'M1', titulo: 'Ingenieria de Software', autor: 'Ian Sommerville',
 tema: 'software', ejemplares: 2 },
-            { id: 'L2', titulo: 'Redes de Computadoras', autor: 'Andrew Tanenbaum',
+            { id: 'M2', titulo: 'Redes de Computadoras', autor: 'Andrew Tanenbaum',
 tema: 'redes', ejemplares: 1 },
-            { id: 'L3', titulo: 'Clean Code', autor: 'Robert C. Martin', tema:
+            { id: 'M3', titulo: 'Clean Code', autor: 'Robert C. Martin', tema:
 'software', ejemplares: 1 },
-            { id: 'L4', titulo: 'Bases de Datos', autor: 'Abraham Silberschatz',
+            { id: 'M4', titulo: 'Bases de Datos', autor: 'Abraham Silberschatz',
 tema: 'datos', ejemplares: 3 },
-            { id: 'L5', titulo: 'Scrum', autor: 'Jeff Sutherland', tema:
+            { id: 'M5', titulo: 'Scrum', autor: 'Jeff Sutherland', tema:
 'metodologías ágiles', ejemplares: 1 },
-            { id: 'L6', titulo: 'Curso intensivo de Python', autor: 'Eric Matthes',
+            { id: 'M6', titulo: 'Curso intensivo de Python', autor: 'Eric Matthes',
 tema: 'programación', ejemplares: 3 },
-            { id: 'L7', titulo: 'Sistemas Operativos Modernos', autor: 'AndrewTanenbaum', tema: 'sistemas', ejemplares: 1 },
+            { id: 'M7', titulo: 'Sistemas Operativos Modernos', autor: 'AndrewTanenbaum', tema: 'sistemas', ejemplares: 1 },
     ],
-    prestamos: [
-            { id: 'P1', libroId: 'L1', usuario: 'ana', vence: en(5), devuelto:
+    tareas: [
+            { id: 'T1', libroId: 'M1', usuario: 'Betsaida', vence: en(5), completado:
 false },
-            { id: 'P2', libroId: 'L2', usuario: 'ana', vence: en(1), devuelto:
+            { id: 'T2', libroId: 'M2', usuario: 'Betsaida', vence: en(1), completado:
 false },
-            { id: 'P3', libroId: 'L3', usuario: 'ana', vence: en(-2), devuelto:
+            { id: 'T3', libroId: 'M3', usuario: 'Betsaida', vence: en(-2), completado:
 false },
-            { id: 'P4', libroId: 'L5', usuario: 'bruno', vence: en(3), devuelto:
+            { id: 'T4', libroId: 'M5', usuario: 'Ian', vence: en(3), completado:
 false },
-            { id: 'P5', libroId: 'L4', usuario: 'bruno', vence: en(4), devuelto:
+            { id: 'T5', libroId: 'M4', usuario: 'Ian', vence: en(4), completado:
 false },
-            { id: 'P6', libroId: 'L4', usuario: 'carla', vence: en(9), devuelto:
+            { id: 'T6', libroId: 'M4', usuario: 'Ricardo', vence: en(9), completado:
 false },
-            { id: 'P7', libroId: 'L7', usuario: 'carla', vence: en(6), devuelto:
+            { id: 'T7', libroId: 'M7', usuario: 'Ricardo', vence: en(6), completado:
 false },
         ],
     }

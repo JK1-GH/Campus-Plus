@@ -1,5 +1,8 @@
+import { useState } from 'react'
 import { crearSeed } from './data/seed.js'
 import { hoyISO } from './domain/fechas.js'
+import { agregarTarea } from './domain/tareas.js'
+import FormTarea from './components/FormTarea.jsx'
 import Tareas from './components/tareas.jsx'
 
 const USUARIO = 'Betsaida' // Estudiante con sesión activa (el MVP no tiene login)
@@ -7,7 +10,13 @@ const USUARIO = 'Betsaida' // Estudiante con sesión activa (el MVP no tiene log
 // Pensada primero para el celular: una sola columna de ~360 px
 // que en pantallas grandes queda centrada.
 export default function App({ hoy = hoyISO() }) {
-  const datos = crearSeed(hoy)
+  const semilla = crearSeed(hoy)
+  const [tareas, setTareas] = useState(semilla.tareas)
+  const datos = { ...semilla, tareas }
+
+  function manejarAgregar(nuevaTarea) {
+    setTareas(agregarTarea(tareas, { ...nuevaTarea, usuario: USUARIO, hoy }))
+  }
 
   return (
     <div className="mx-auto flex min-h-screen max-w-md flex-col bg-fondo text-texto">

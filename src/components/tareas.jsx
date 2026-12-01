@@ -3,7 +3,7 @@ import { formatoFecha } from '../domain/fechas.js'
 
 export default function Tareas({ datos, usuario }) {
   const lista = tareasPendientes(datos.tareas, usuario)
-  const materiaDe = (x) => datos.materias.find((m) => m.id === x.libroId)
+  const materiaDe = (x) => datos.materias.find((m) => m.id === x.materiaId)
 
   return (
     <section aria-labelledby="titulo-tareas">
@@ -20,7 +20,7 @@ export default function Tareas({ datos, usuario }) {
             const materia = materiaDe(x)
             return (
               <li key={x.id} className="rounded-lg bg-tarjeta p-4 shadow">
-                <p className="font-semibold">{materia.titulo}</p>
+                <p className="font-semibold">{x.titulo || materia.titulo}</p>
                 <p className="text-sm">{materia.autor}</p>
                 <p className="mt-2">Entrega: {formatoFecha(x.vence)}</p>
               </li>
@@ -31,3 +31,4 @@ export default function Tareas({ datos, usuario }) {
     </section>
   )
 }
+//ayuda

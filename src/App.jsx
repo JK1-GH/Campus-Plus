@@ -24,6 +24,7 @@ export default function App({ hoy = hoyISO() }) {
         <h1 className="text-xl font-bold">Campus+</h1>
       </header>
       <main className="flex-1 p-4">
+        <FormTarea materias={datos.materias} onAgregar={manejarAgregar} />
         <Tareas datos={datos} usuario={USUARIO} />
       </main>
     </div>

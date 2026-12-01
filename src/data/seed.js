@@ -20,19 +20,19 @@ tema: 'programación', ejemplares: 3 },
             { id: 'M7', titulo: 'Sistemas Operativos Modernos', autor: 'AndrewTanenbaum', tema: 'sistemas', ejemplares: 1 },
     ],
     tareas: [
-            { id: 'T1', libroId: 'M1', usuario: 'Betsaida', vence: en(5), completado:
+            { id: 'T1', materiaId: 'M1', usuario: 'Betsaida', vence: en(5), completado:
 false },
-            { id: 'T2', libroId: 'M2', usuario: 'Betsaida', vence: en(1), completado:
+            { id: 'T2', materiaId: 'M2', usuario: 'Betsaida', vence: en(1), completado:
 false },
-            { id: 'T3', libroId: 'M3', usuario: 'Betsaida', vence: en(-2), completado:
+            { id: 'T3', materiaId: 'M3', usuario: 'Betsaida', vence: en(-2), completado:
 false },
-            { id: 'T4', libroId: 'M5', usuario: 'Ian', vence: en(3), completado:
+            { id: 'T4', materiaId: 'M5', usuario: 'Ian', vence: en(3), completado:
 false },
-            { id: 'T5', libroId: 'M4', usuario: 'Ian', vence: en(4), completado:
+            { id: 'T5', materiaId: 'M4', usuario: 'Ian', vence: en(4), completado:
 false },
-            { id: 'T6', libroId: 'M4', usuario: 'Ricardo', vence: en(9), completado:
+            { id: 'T6', materiaId: 'M4', usuario: 'Ricardo', vence: en(9), completado:
 false },
-            { id: 'T7', libroId: 'M7', usuario: 'Ricardo', vence: en(6), completado:
+            { id: 'T7', materiaId: 'M7', usuario: 'Ricardo', vence: en(6), completado:
 false },
         ],
     }

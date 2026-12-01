@@ -4,15 +4,15 @@ import Boton from './Boton.jsx'
 export default function FormTarea({ materias, onAgregar }) {
   const [materiaId, setMateriaId] = useState('')
   const [titulo, setTitulo] = useState('')
-  const [entrega, setEntrega] = useState('')
+  const [fecha, setFecha] = useState('')
 
   function enviar(e) {
     e.preventDefault()
     if (!materiaId || !titulo.trim()) return
-    onAgregar({ materiaId, titulo: titulo.trim(), entrega })
+    onAgregar({ materiaId, titulo: titulo.trim(), fecha })
     setMateriaId('')
     setTitulo('')
-    setEntrega('')
+    setFecha('')
   }
 
   return (
@@ -32,7 +32,7 @@ export default function FormTarea({ materias, onAgregar }) {
           <option value="">Elige una materia...</option>
           {materias.map((m) => (
             <option key={m.id} value={m.id}>
-              {m.nombre} ({m.clave || m.id})
+              {m.titulo}  {m.autor}
             </option>
           ))}
         </select>
@@ -59,8 +59,8 @@ export default function FormTarea({ materias, onAgregar }) {
         <input
           id="entrega"
           type="date"
-          value={entrega}
-          onChange={(e) => setEntrega(e.target.value)}
+          value={fecha}
+          onChange={(e) => setFecha(e.target.value)}
           className="min-h-11 w-full rounded-lg border border-primario/30 bg-tarjeta p-2"
         />
       </div>

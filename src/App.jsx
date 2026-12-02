@@ -2,8 +2,10 @@ import { useState } from 'react'
 import { crearSeed } from './data/seed.js'
 import { hoyISO } from './domain/fechas.js'
 import { agregarTarea } from './domain/tareas.js'
+import { cargar, guardar, borrar } from './data/storage.js'
 import FormTarea from './components/FormTarea.jsx'
 import Tareas from './components/tareas.jsx'
+import Boton from './components/Boton.jsx'
 
 const USUARIO = 'Betsaida' // Estudiante con sesión activa (el MVP no tiene login)
 
@@ -11,11 +13,21 @@ const USUARIO = 'Betsaida' // Estudiante con sesión activa (el MVP no tiene log
 // que en pantallas grandes queda centrada.
 export default function App({ hoy = hoyISO() }) {
   const semilla = crearSeed(hoy)
-  const [tareas, setTareas] = useState(semilla.tareas)
+  const [tareas, setTareas] = useState(() => cargar('tareas', semilla.tareas))
   const datos = { ...semilla, tareas }
 
+  function actualizar(lista) {
+    setTareas(lista)
+    guardar('tareas', lista)
+  }
+
   function manejarAgregar(nuevaTarea) {
-    setTareas(agregarTarea(tareas, { ...nuevaTarea, usuario: USUARIO, hoy }))
+    actualizar(agregarTarea(tareas, { ...nuevaTarea, usuario: USUARIO, hoy }))
+  }
+
+  function restablecer() {
+    borrar('tareas')
+    setTareas(semilla.tareas)
   }
 
   return (
@@ -26,6 +38,11 @@ export default function App({ hoy = hoyISO() }) {
       <main className="flex-1 p-4">
         <FormTarea materias={datos.materias} onAgregar={manejarAgregar} />
         <Tareas datos={datos} usuario={USUARIO} />
+        <div className="mt-6">
+          <Boton variante="suave" onClick={restablecer}>
+            Restablecer datos de ejemplo
+          </Boton>
+        </div>
       </main>
     </div>
   )

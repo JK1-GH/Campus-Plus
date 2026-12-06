@@ -10,9 +10,9 @@ describe('HU-01 · tareas pendientes', () => {
     })
     it('no incluye las tareas ya completas', () => {
         const tareas = [
-            { id: 'T1', libroId: 'M1', usuario: 'Betsaida', vence: '2026-11-23',
+            { id: 'T1', materiaId: 'M1', usuario: 'Betsaida', vence: '2026-11-23',
 completado: true },
-            { id: 'T2', libroId: 'M2', usuario: 'Betsaida', vence: '2026-11-23',
+            { id: 'T2', materiaId: 'M2', usuario: 'Betsaida', vence: '2026-11-23',
 completado: false },
     ]
     expect(tareasPendientes(tareas, 'Betsaida').map((p) =>

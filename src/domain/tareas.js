@@ -18,3 +18,6 @@ export function agregarTarea(tareas, { materiaId, titulo, usuario, hoy, fecha })
   }
   return [...tareas, nueva]
 }
+export function quitarTarea(tareas, id) {
+  return tareas.filter((x) => x.id !== id)
+}

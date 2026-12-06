@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { crearSeed } from './data/seed.js'
 import { hoyISO } from './domain/fechas.js'
-import { agregarTarea } from './domain/tareas.js'
+import { agregarTarea, quitarTarea } from './domain/tareas.js'
 import { cargar, guardar, borrar } from './data/storage.js'
 import FormTarea from './components/FormTarea.jsx'
 import Tareas from './components/Tareas.jsx'
@@ -25,6 +25,10 @@ export default function App({ hoy = hoyISO() }) {
     actualizar(agregarTarea(tareas, { ...nuevaTarea, usuario: USUARIO, hoy }))
   }
 
+  function quitar(id){
+    actualizar(quitarTarea(tareas, id))
+  }
+  
   function restablecer() {
     borrar('tareas')
     setTareas(semilla.tareas)
@@ -37,7 +41,7 @@ export default function App({ hoy = hoyISO() }) {
       </header>
       <main className="flex-1 p-4">
         <FormTarea materias={datos.materias} onAgregar={manejarAgregar} />
-        <Tareas datos={datos} usuario={USUARIO} />
+        <Tareas datos={datos} usuario={USUARIO} onQuitar={quitar} />
         <div className="mt-6">
           <Boton variante="suave" onClick={restablecer}>
             Restablecer datos de ejemplo

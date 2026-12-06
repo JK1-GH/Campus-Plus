@@ -1,7 +1,7 @@
 import { tareasPendientes } from '../domain/tareas.js'
 import { formatoFecha } from '../domain/fechas.js'
-
-export default function Tareas({ datos, usuario }) {
+import Boton from './Boton.jsx'
+export default function Tareas({ datos, usuario, onQuitar }) {
   const lista = tareasPendientes(datos.tareas, usuario)
   const materiaDe = (x) => datos.materias.find((m) => m.id === x.materiaId)
 
@@ -23,6 +23,17 @@ export default function Tareas({ datos, usuario }) {
                 <p className="font-semibold">{x.titulo || materia.nombre}</p>
                 <p className="text-sm">{materia.profesor}</p>
                 <p className="mt-2">Entrega: {formatoFecha(x.vence)}</p>
+                {onQuitar && (
+                  <div className="mt-3">
+                    <Boton
+                      variante="peligro"
+                      onClick={() => onQuitar(x.id)}
+                      aria-label={'Quitar tarea de ' + materia.nombre}
+                    >
+                      Quitar tarea
+                    </Boton>
+                  </div>
+                )}
               </li>
             )
           })}

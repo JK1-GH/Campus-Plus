@@ -31,4 +31,3 @@ export default function Tareas({ datos, usuario }) {
     </section>
   )
 }
-//ayuda

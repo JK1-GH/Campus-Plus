@@ -4,7 +4,7 @@ import { hoyISO } from './domain/fechas.js'
 import { agregarTarea } from './domain/tareas.js'
 import { cargar, guardar, borrar } from './data/storage.js'
 import FormTarea from './components/FormTarea.jsx'
-import Tareas from './components/tareas.jsx'
+import Tareas from './components/Tareas.jsx'
 import Boton from './components/Boton.jsx'
 
 const USUARIO = 'Betsaida' // Estudiante con sesión activa (el MVP no tiene login)

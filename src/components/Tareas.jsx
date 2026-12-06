@@ -20,8 +20,8 @@ export default function Tareas({ datos, usuario }) {
             const materia = materiaDe(x)
             return (
               <li key={x.id} className="rounded-lg bg-tarjeta p-4 shadow">
-                <p className="font-semibold">{x.titulo || materia.titulo}</p>
-                <p className="text-sm">{materia.autor}</p>
+                <p className="font-semibold">{x.titulo || materia.nombre}</p>
+                <p className="text-sm">{materia.profesor}</p>
                 <p className="mt-2">Entrega: {formatoFecha(x.vence)}</p>
               </li>
             )

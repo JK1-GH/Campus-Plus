@@ -32,7 +32,7 @@ export default function FormTarea({ materias, onAgregar }) {
           <option value="">Elige una materia...</option>
           {materias.map((m) => (
             <option key={m.id} value={m.id}>
-              {m.titulo}  {m.autor}
+              {m.nombre } - {m.profesor }
             </option>
           ))}
         </select>

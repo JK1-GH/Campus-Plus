@@ -4,21 +4,16 @@ import { sumarDias } from '../domain/fechas.js'
 export function crearSeed(hoy) {
     const en = (dias) => sumarDias(hoy, dias)
     return {
-        materias: [
-            { id: 'M1', titulo: 'Ingenieria de Software', autor: 'Ian Sommerville',
-tema: 'software', ejemplares: 2 },
-            { id: 'M2', titulo: 'Redes de Computadoras', autor: 'Andrew Tanenbaum',
-tema: 'redes', ejemplares: 1 },
-            { id: 'M3', titulo: 'Clean Code', autor: 'Robert C. Martin', tema:
-'software', ejemplares: 1 },
-            { id: 'M4', titulo: 'Bases de Datos', autor: 'Abraham Silberschatz',
-tema: 'datos', ejemplares: 3 },
-            { id: 'M5', titulo: 'Scrum', autor: 'Jeff Sutherland', tema:
-'metodologías ágiles', ejemplares: 1 },
-            { id: 'M6', titulo: 'Curso intensivo de Python', autor: 'Eric Matthes',
-tema: 'programación', ejemplares: 3 },
-            { id: 'M7', titulo: 'Sistemas Operativos Modernos', autor: 'AndrewTanenbaum', tema: 'sistemas', ejemplares: 1 },
-    ],
+               materias: [
+            { id: 'M1', nombre: 'Ingenieria de Software', profesor: 'Prof. Laura Méndez' },
+            { id: 'M2', nombre: 'Redes de Computadoras', profesor: 'Prof. Carlos Ruiz' },
+            { id: 'M3', nombre: 'Programación Web', profesor: 'Prof. Ana Torres' },
+            { id: 'M4', nombre: 'Bases de Datos', profesor: 'Prof. Jorge Salas' },
+            { id: 'M5', nombre: 'Metodologías Ágiles', profesor: 'Prof. Sofía Vega' },
+            { id: 'M6', nombre: 'Programación en Python', profesor: 'Prof. Diego Ramos' },
+            { id: 'M7', nombre: 'Sistemas Operativos', profesor: 'Prof. Elena Castro' },
+        ],
+
     tareas: [
             { id: 'T1', materiaId: 'M1', usuario: 'Betsaida', vence: en(5), completado:
 false },
